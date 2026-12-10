@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-024709-8186-DeWittKeithRankParityConjectureOne",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Write a partition into exactly two distinct part sizes as $\\lambda=(\\lambda_1^{m_1},\\lambda_2^{m_2})$, with $\\lambda_1>\\lambda_2>0$ and positive multiplicities $m_1,m_2$. Its weight is $\\lambda_1m_1+\\lambda_2m_2$. Dyson’s rank and the proposed rank are\n$$\\operatorname{rk}(\\lambda)=\\lambda_1-m_1-m_2,\\qquad \\operatorname{rk}_2(\\lambda)=\\lambda_1+\\lambda_2-2m_1-m_2.$$\n\nFor every nonnegative integer $n$, prove that the numbers of partitions of $An+B$ with even $\\operatorname{rk}_2$ and with odd $\\operatorname{rk}_2$ are each divisible by $4$ for every pair $(A,B)$ in\n$$\\{(16,14),(36,30),(72,42),(196,70),(252,114)\\}.$$\n\nProve the same two divisibilities for Dyson’s rank $\\operatorname{rk}$ on the four progressions given by $(A,B)\\ne(16,14)$.",
+          "title": "DeWitt–Keith Conjecture 1 on Rank Parity for Partitions into Two Part Sizes",
+          "value": "The conjecture refines congruences for $\\nu_2(N)$, the total number of partitions of $N$ into exactly two distinct part sizes. It asserts divisibility by $4$ separately for the even and odd classes of the proposed rank, and for the corresponding classes of Dyson’s rank where specified."
+        },
+        "zh": {
+          "statement": "把恰有两种不同部件大小的整数分拆写成 $\\lambda=(\\lambda_1^{m_1},\\lambda_2^{m_2})$，其中 $\\lambda_1>\\lambda_2>0$，重数 $m_1,m_2$ 均为正整数。分拆的重量为 $\\lambda_1m_1+\\lambda_2m_2$。Dyson 秩和作者提出的新秩分别为\n$$\\operatorname{rk}(\\lambda)=\\lambda_1-m_1-m_2,\\qquad \\operatorname{rk}_2(\\lambda)=\\lambda_1+\\lambda_2-2m_1-m_2.$$\n\n证明对每个非负整数 $n$ 及下列每组 $(A,B)$，$An+B$ 的这类分拆中，$\\operatorname{rk}_2$ 为偶数的分拆数和为奇数的分拆数均可被 $4$ 整除。\n$$\\{(16,14),(36,30),(72,42),(196,70),(252,114)\\}.$$\n\n对 $(A,B)\\ne(16,14)$ 的四条等差数列，证明 Dyson 秩 $\\operatorname{rk}$ 的偶数类和奇数类的分拆数也均可被 $4$ 整除。",
+          "title": "DeWitt–Keith 猜想 1：两种部件大小分拆中的秩奇偶性",
+          "value": "该猜想细化了 $\\nu_2(N)$ 的同余式，其中 $\\nu_2(N)$ 计数 $N$ 的恰有两种不同部件大小的分拆。它断言新秩的偶数类和奇数类都可被 $4$ 整除，并在指定的数列上对 Dyson 秩的两类给出同样的整除性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Eli R. DeWitt",
+          "William J. Keith"
+        ],
+        "locator": "§5, Conjecture 1, printed and PDF p. 8. The frequency convention is in §2, printed and PDF p. 2.",
+        "path": "README.md",
+        "prior_credit": "Eli R. DeWitt and William J. Keith posed Conjecture 1 in the 2025 preprint. William J. Keith’s earlier work established the underlying unrefined congruences. The preprint gives a combinatorial proof for the total $\\nu_2(16n+14)$. The TrureTuring contributors prove the full numbered conjecture in D5.S3.Combinatorics.Partitions.DeWittKeith.conjectureOne at commit 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+        "revision": "812a0b55b5d5730e5b89c11692ad26762b868421",
+        "sha256": "41b8eb444b95903ba6dc04229274e64af59fdd98ea4dd692b7e69cb7c47f5252"
+      },
+      "state": "preparing",
+      "target_digest": "f1bd9f5ee61772c5c3ec1266c7847f0462ae4ba5ea3a848a1a446d4fc27b260f"
+    }
+  }
 }
