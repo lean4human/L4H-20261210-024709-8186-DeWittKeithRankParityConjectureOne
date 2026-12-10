@@ -24,6 +24,30 @@
           "value": "该猜想细化了 $\\nu_2(N)$ 的同余式，其中 $\\nu_2(N)$ 计数 $N$ 的恰有两种不同部件大小的分拆。它断言新秩的偶数类和奇数类都可被 $4$ 整除，并在指定的数列上对 Dyson 秩的两类给出同样的整除性。"
         }
       },
+      "review": {
+        "boundary_cases": "The natural index includes zero, and each of the five starting weights is included for the proposed rank. The corresponding four starting weights are included for Dyson rank. The rank expressions retain negative integer values.",
+        "correspondence": {
+          "conclusion": "The proposed rank counts are divisible by four in each parity for all five progressions. The Dyson rank counts have the same property on the four progressions remaining after the paper’s exception.",
+          "correspondence": "Finite-set cardinality gives the partition count because the frequency representation is unique and positivity bounds each coordinate by N. Reduction of an integer modulo two yields precisely the two parity classes.",
+          "definitions": "The strictly decreasing part sizes and their positive multiplicities identify each partition by a unique quadruple. The two signed rank functions apply the paper’s coefficients in that same order.",
+          "hypotheses": "The index is an arbitrary natural number. Each partition counted at weight N has exactly two positive distinct part sizes and two positive multiplicities whose weighted sum equals N.",
+          "reviewer": "site-review-fyGOHjzbFZo7yUYNymXY4O0KfDSBdaQUxXGihqJI3uk",
+          "scope": "The target covers the complete numbered conjecture. Section 5 also discusses extending the combinatorial method, the later observation on the residue-zero class modulo four, and a further question about general congruences.",
+          "source_statement": "DeWitt and Keith, arXiv:2507.13566v1, Section 5, page 8, Conjecture 1 and the preceding Dyson rank definition. Section 2, page 2 gives the frequency notation."
+        },
+        "dependencies": "The frozen proposition imports Mathlib and defines both ranks and the finite count locally. The prior-solution reference points to the TrureTuring archive at the fixed upstream revision.",
+        "domains": "Weights, progression indices, part sizes, multiplicities and counts are natural numbers. Ranks are integers and parity indices lie in Fin 2.",
+        "evidence": {
+          "audit_sha256": "fb33cc9bd6c510f8b2d4a315d3d9be6f30b1dec729acbf8e3119760dd54de382",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6f69e44d59154d57eb7900a2e5c519b4b5225ead6a25895cb462eba9f06ba456"
+        },
+        "nonvacuity": "Each progression contains admissible two-size partitions at every index. For even N at least fourteen, the tuple (N-1,1,1,1) has odd rank under both definitions, (3,1,2,N-6) has even proposed rank, and (N-2,2,1,1) has even Dyson rank.",
+        "preparer": "site-publication-812a0b55b5d5730e5b89c11692ad26762b868421",
+        "reviewer": "site-review-fyGOHjzbFZo7yUYNymXY4O0KfDSBdaQUxXGihqJI3uk",
+        "source_sha256": "41b8eb444b95903ba6dc04229274e64af59fdd98ea4dd692b7e69cb7c47f5252",
+        "target_digest": "f1bd9f5ee61772c5c3ec1266c7847f0462ae4ba5ea3a848a1a446d4fc27b260f"
+      },
       "source": {
         "authors": [
           "Eli R. DeWitt",
@@ -35,7 +59,7 @@
         "revision": "812a0b55b5d5730e5b89c11692ad26762b868421",
         "sha256": "41b8eb444b95903ba6dc04229274e64af59fdd98ea4dd692b7e69cb7c47f5252"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f1bd9f5ee61772c5c3ec1266c7847f0462ae4ba5ea3a848a1a446d4fc27b260f"
     }
   }
