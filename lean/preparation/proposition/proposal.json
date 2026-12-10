@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Write a partition into exactly two distinct part sizes as $\\lambda=(\\lambda_1^{m_1},\\lambda_2^{m_2})$, with $\\lambda_1>\\lambda_2>0$ and positive multiplicities $m_1,m_2$. Its weight is $\\lambda_1m_1+\\lambda_2m_2$. Dyson’s rank and the proposed rank are",
+      "id": "partition-frequency-and-weight",
+      "lean_fragment": "  ((Finset.univ : Finset (Fin (N + 1) × Fin (N + 1) × Fin (N + 1) × Fin (N + 1))).filter\n    fun p =>\n      let a := p.1.val\n      let b := p.2.1.val\n      let m := p.2.2.1.val\n      let k := p.2.2.2.val\n      0 < b ∧ b < a ∧ 0 < m ∧ 0 < k ∧\n        a * m + b * k = N ∧ rank a b m k % 2 = (r.val : ℤ)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\operatorname{rk}(\\lambda)=\\lambda_1-m_1-m_2,\\qquad \\operatorname{rk}_2(\\lambda)=\\lambda_1+\\lambda_2-2m_1-m_2.$$",
+      "id": "integer-ranks",
+      "lean_fragment": "def deWittKeithDysonRank (a _b m k : ℕ) : ℤ :=\n  (a : ℤ) - (m : ℤ) - (k : ℤ)\n\n/-- The proposed rank for part sizes a > b and their respective multiplicities m and k. -/\ndef deWittKeithRankTwo (a b m k : ℕ) : ℤ :=\n  (a : ℤ) + (b : ℤ) - 2 * (m : ℤ) - (k : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The two part sizes are distinct positive integers and are listed in decreasing order. Both multiplicities are positive integers. The index $n$ starts at $0$. Both ranks are integers, and their parity is their remainder modulo $2$. In the Lean count at weight $N$, the sizes and multiplicities are each bounded by $N$, as follows from $\\lambda_1m_1+\\lambda_2m_2=N$ and positivity.",
+      "id": "index-and-parity",
+      "lean_fragment": "def deWittKeithParityCount\n    (N : ℕ) (rank : ℕ → ℕ → ℕ → ℕ → ℤ) (r : Fin 2) : ℕ :=\n  ((Finset.univ : Finset (Fin (N + 1) × Fin (N + 1) × Fin (N + 1) × Fin (N + 1))).filter\n    fun p =>\n      let a := p.1.val\n      let b := p.2.1.val\n      let m := p.2.2.1.val\n      let k := p.2.2.2.val\n      0 < b ∧ b < a ∧ 0 < m ∧ 0 < k ∧\n        a * m + b * k = N ∧ rank a b m k % 2 = (r.val : ℤ)).card\n\n/-- DeWitt and Keith, Conjecture 1 of arXiv:2507.13566v1, page 8. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (r : Fin 2),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every nonnegative integer $n$, prove that the numbers of partitions of $An+B$ with even $\\operatorname{rk}_2$ and with odd $\\operatorname{rk}_2$ are each divisible by $4$ for every pair $(A,B)$ in\n$$\\{(16,14),(36,30),(72,42),(196,70),(252,114)\\}.$$",
+      "id": "proposed-rank-divisibility",
+      "lean_fragment": "  ∀ (n : ℕ) (r : Fin 2),\n    (4 ∣ deWittKeithParityCount (16 * n + 14) deWittKeithRankTwo r ∧\n      4 ∣ deWittKeithParityCount (36 * n + 30) deWittKeithRankTwo r ∧\n      4 ∣ deWittKeithParityCount (72 * n + 42) deWittKeithRankTwo r ∧\n      4 ∣ deWittKeithParityCount (196 * n + 70) deWittKeithRankTwo r ∧\n      4 ∣ deWittKeithParityCount (252 * n + 114) deWittKeithRankTwo r) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove the same two divisibilities for Dyson’s rank $\\operatorname{rk}$ on the four progressions given by $(A,B)\\ne(16,14)$.",
+      "id": "dyson-rank-divisibility",
+      "lean_fragment": "    (4 ∣ deWittKeithParityCount (36 * n + 30) deWittKeithDysonRank r ∧\n      4 ∣ deWittKeithParityCount (72 * n + 42) deWittKeithDysonRank r ∧\n      4 ∣ deWittKeithParityCount (196 * n + 70) deWittKeithDysonRank r ∧\n      4 ∣ deWittKeithParityCount (252 * n + 114) deWittKeithDysonRank r)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-812a0b55b5d5730e5b89c11692ad26762b868421",
+  "reading": {
+    "en": {
+      "contribution": "Encode each partition by its unique ordered frequency tuple and express the divisibility of both parity counts on all nine rank and progression combinations.",
+      "credit": "Eli R. DeWitt and William J. Keith posed Conjecture 1 in the 2025 preprint. Keith established the underlying unrefined congruences. The fixed TrureTuring archive credits its contributors with a proof of the numbered conjecture.",
+      "motivation": "Refine the known divisibility by four for partitions into exactly two part sizes by counting the even and odd rank classes separately.",
+      "statement": "Write a partition into exactly two distinct part sizes as $\\lambda=(\\lambda_1^{m_1},\\lambda_2^{m_2})$, with $\\lambda_1>\\lambda_2>0$ and positive multiplicities $m_1,m_2$. Its weight is $\\lambda_1m_1+\\lambda_2m_2$. Dyson’s rank and the proposed rank are\n$$\\operatorname{rk}(\\lambda)=\\lambda_1-m_1-m_2,\\qquad \\operatorname{rk}_2(\\lambda)=\\lambda_1+\\lambda_2-2m_1-m_2.$$\n\nFor every nonnegative integer $n$, prove that the numbers of partitions of $An+B$ with even $\\operatorname{rk}_2$ and with odd $\\operatorname{rk}_2$ are each divisible by $4$ for every pair $(A,B)$ in\n$$\\{(16,14),(36,30),(72,42),(196,70),(252,114)\\}.$$\n\nProve the same two divisibilities for Dyson’s rank $\\operatorname{rk}$ on the four progressions given by $(A,B)\\ne(16,14)$.",
+      "title": "DeWitt–Keith Conjecture 1 on Rank Parity for Partitions into Two Part Sizes"
+    },
+    "zh": {
+      "contribution": "用唯一的递减重数元组表示每个分拆，并对九组秩与数列组合逐一陈述两个奇偶类计数的整除性。",
+      "credit": "Eli R. DeWitt 和 William J. Keith 于 2025 年预印本提出猜想 1。Keith 的早期工作建立总数同余，固定的 TrureTuring 档案将编号猜想的证明归于其贡献者。",
+      "motivation": "把恰有两种部件大小的分拆总数的模四同余细化到秩的偶数类和奇数类。",
+      "statement": "把恰有两种不同部件大小的整数分拆写成 $\\lambda=(\\lambda_1^{m_1},\\lambda_2^{m_2})$，其中 $\\lambda_1>\\lambda_2>0$，重数 $m_1,m_2$ 均为正整数。分拆的重量为 $\\lambda_1m_1+\\lambda_2m_2$。Dyson 秩和作者提出的新秩分别为\n$$\\operatorname{rk}(\\lambda)=\\lambda_1-m_1-m_2,\\qquad \\operatorname{rk}_2(\\lambda)=\\lambda_1+\\lambda_2-2m_1-m_2.$$\n\n证明对每个非负整数 $n$ 及下列每组 $(A,B)$，$An+B$ 的这类分拆中，$\\operatorname{rk}_2$ 为偶数的分拆数和为奇数的分拆数均可被 $4$ 整除。\n$$\\{(16,14),(36,30),(72,42),(196,70),(252,114)\\}.$$\n\n对 $(A,B)\\ne(16,14)$ 的四条等差数列，证明 Dyson 秩 $\\operatorname{rk}$ 的偶数类和奇数类的分拆数也均可被 $4$ 整除。",
+      "title": "DeWitt–Keith 猜想 1：两种部件大小分拆中的秩奇偶性"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-024709-8186-DeWittKeithRankParityConjectureOne",
+  "review_scope": {
+    "boundary_cases": "The natural index includes zero, and each of the five starting weights is included for the proposed rank. The corresponding four starting weights are included for Dyson rank. The rank expressions retain negative integer values.",
+    "correspondence": {
+      "conclusion": "The proposed rank counts are divisible by four in each parity for all five progressions. The Dyson rank counts have the same property on the four progressions remaining after the paper’s exception.",
+      "correspondence": "Finite-set cardinality gives the partition count because the frequency representation is unique and positivity bounds each coordinate by N. Reduction of an integer modulo two yields precisely the two parity classes.",
+      "definitions": "The strictly decreasing part sizes and their positive multiplicities identify each partition by a unique quadruple. The two signed rank functions apply the paper’s coefficients in that same order.",
+      "hypotheses": "The index is an arbitrary natural number. Each partition counted at weight N has exactly two positive distinct part sizes and two positive multiplicities whose weighted sum equals N.",
+      "reviewer": "site-review-fyGOHjzbFZo7yUYNymXY4O0KfDSBdaQUxXGihqJI3uk",
+      "scope": "The target covers the complete numbered conjecture. Section 5 also discusses extending the combinatorial method, the later observation on the residue-zero class modulo four, and a further question about general congruences.",
+      "source_statement": "DeWitt and Keith, arXiv:2507.13566v1, Section 5, page 8, Conjecture 1 and the preceding Dyson rank definition. Section 2, page 2 gives the frequency notation."
+    },
+    "dependencies": "The frozen proposition imports Mathlib and defines both ranks and the finite count locally. The prior-solution reference points to the TrureTuring archive at the fixed upstream revision.",
+    "domains": "Weights, progression indices, part sizes, multiplicities and counts are natural numbers. Ranks are integers and parity indices lie in Fin 2.",
+    "nonvacuity": "Each progression contains admissible two-size partitions at every index. For even N at least fourteen, the tuple (N-1,1,1,1) has odd rank under both definitions, (3,1,2,N-6) has even proposed rank, and (N-2,2,1,1) has even Dyson rank.",
+    "preparer": "site-publication-812a0b55b5d5730e5b89c11692ad26762b868421",
+    "reviewer": "site-review-fyGOHjzbFZo7yUYNymXY4O0KfDSBdaQUxXGihqJI3uk",
+    "source_sha256": "41b8eb444b95903ba6dc04229274e64af59fdd98ea4dd692b7e69cb7c47f5252",
+    "target_digest": "f1bd9f5ee61772c5c3ec1266c7847f0462ae4ba5ea3a848a1a446d4fc27b260f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Eli R. DeWitt",
+      "William J. Keith"
+    ],
+    "locator": "§5, Conjecture 1, printed and PDF p. 8. The frequency convention is in §2, printed and PDF p. 2.",
+    "path": "README.md",
+    "prior_credit": "Eli R. DeWitt and William J. Keith posed Conjecture 1 in the 2025 preprint. William J. Keith’s earlier work established the underlying unrefined congruences. The preprint gives a combinatorial proof for the total $\\nu_2(16n+14)$. The TrureTuring contributors prove the full numbered conjecture in D5.S3.Combinatorics.Partitions.DeWittKeith.conjectureOne at commit 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+    "revision": "812a0b55b5d5730e5b89c11692ad26762b868421",
+    "sha256": "41b8eb444b95903ba6dc04229274e64af59fdd98ea4dd692b7e69cb7c47f5252"
+  },
+  "source_digest": "41b8eb444b95903ba6dc04229274e64af59fdd98ea4dd692b7e69cb7c47f5252",
+  "sources": {
+    "README.md": {
+      "sha256": "41b8eb444b95903ba6dc04229274e64af59fdd98ea4dd692b7e69cb7c47f5252"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Dyson's rank for a partition with largest part size a and multiplicities m and k. -/\ndef deWittKeithDysonRank (a _b m k : ℕ) : ℤ :=\n  (a : ℤ) - (m : ℤ) - (k : ℤ)\n\n/-- The proposed rank for part sizes a > b and their respective multiplicities m and k. -/\ndef deWittKeithRankTwo (a b m k : ℕ) : ℤ :=\n  (a : ℤ) + (b : ℤ) - 2 * (m : ℤ) - (k : ℤ)\n\n/-- Count partitions of N into exactly two part sizes with rank remainder r modulo two.\nEach size and multiplicity is at most N because their two products sum to N. -/\ndef deWittKeithParityCount\n    (N : ℕ) (rank : ℕ → ℕ → ℕ → ℕ → ℤ) (r : Fin 2) : ℕ :=\n  ((Finset.univ : Finset (Fin (N + 1) × Fin (N + 1) × Fin (N + 1) × Fin (N + 1))).filter\n    fun p =>\n      let a := p.1.val\n      let b := p.2.1.val\n      let m := p.2.2.1.val\n      let k := p.2.2.2.val\n      0 < b ∧ b < a ∧ 0 < m ∧ 0 < k ∧\n        a * m + b * k = N ∧ rank a b m k % 2 = (r.val : ℤ)).card\n\n/-- DeWitt and Keith, Conjecture 1 of arXiv:2507.13566v1, page 8. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (r : Fin 2),\n    (4 ∣ deWittKeithParityCount (16 * n + 14) deWittKeithRankTwo r ∧\n      4 ∣ deWittKeithParityCount (36 * n + 30) deWittKeithRankTwo r ∧\n      4 ∣ deWittKeithParityCount (72 * n + 42) deWittKeithRankTwo r ∧\n      4 ∣ deWittKeithParityCount (196 * n + 70) deWittKeithRankTwo r ∧\n      4 ∣ deWittKeithParityCount (252 * n + 114) deWittKeithRankTwo r) ∧\n    (4 ∣ deWittKeithParityCount (36 * n + 30) deWittKeithDysonRank r ∧\n      4 ∣ deWittKeithParityCount (72 * n + 42) deWittKeithDysonRank r ∧\n      4 ∣ deWittKeithParityCount (196 * n + 70) deWittKeithDysonRank r ∧\n      4 ∣ deWittKeithParityCount (252 * n + 114) deWittKeithDysonRank r)\n",
+    "state": "preparing",
+    "target_digest": "f1bd9f5ee61772c5c3ec1266c7847f0462ae4ba5ea3a848a1a446d4fc27b260f"
+  },
+  "target_id": "proposition"
+}

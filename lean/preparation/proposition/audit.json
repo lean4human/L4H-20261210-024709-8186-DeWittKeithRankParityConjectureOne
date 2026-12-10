@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Sizes equal to one and multiplicities equal to one remain eligible. The filter excludes zero sizes, zero multiplicities and equal sizes.",
+      "clause": "partition-frequency-and-weight",
+      "conclusion": "The cardinality counts exactly the ordered frequency representations of weight N satisfying the given rank remainder.",
+      "definitions": "The tuple fields a, b, m and k represent the larger size, smaller size and their respective positive multiplicities. The strict order gives one tuple per partition.",
+      "dependencies": "The count uses Mathlib finite products, a decidable natural-number and integer predicate, and finite-set cardinality.",
+      "hypotheses": "The filter requires 0 < b < a, m > 0, k > 0 and a*m + b*k = N. Each positive factor is at most its product, and each product is at most N.",
+      "nonvacuity": "Every target weight is at least fourteen. The partition (N-1,1) with each multiplicity one is a valid instance of the frequency description.",
+      "quantifiers": "For each weight N and parity class, the count considers every quadruple of sizes and multiplicities in the bounded product.",
+      "scope_and_credit": "Section 2 on page 2 supplies the frequency convention. The bounded enumeration encodes that convention and keeps every eligible partition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The integer codomain retains zero and negative ranks and keeps their parity under reduction modulo two.",
+      "clause": "integer-ranks",
+      "conclusion": "The two Lean functions give the corresponding ranks used by the two blocks of divisibility clauses.",
+      "definitions": "Substituting a, b, m and k into the paper gives Dyson rank a-m-k and proposed rank a+b-2*m-k.",
+      "dependencies": "The definitions use integer arithmetic and the ordering of the frequency coordinates supplied by the filter.",
+      "hypotheses": "The larger size is a and its multiplicity is m. Each coordinate used by either rank expression is cast to an integer before arithmetic.",
+      "nonvacuity": "At weight fourteen the partition with a=13, b=1 and m=k=1 gives rank eleven in both definitions.",
+      "quantifiers": "Both formulas assign a rank to every eligible ordered frequency tuple at every weight.",
+      "scope_and_credit": "Page 8 attributes the usual rank to Dyson and specifies the proposed rank in DeWitt and Keith’s Conjecture 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0 the weights are 14, 30, 42, 70 and 114. Negative ranks have their usual parity under integer remainder with positive modulus two.",
+      "clause": "index-and-parity",
+      "conclusion": "Each divisibility statement applies to each parity count separately, for every nonnegative progression index.",
+      "definitions": "Integer remainder modulo two is zero for even ranks and one for odd ranks. The natural value of r is cast to the integer codomain.",
+      "dependencies": "The target uses natural numbers for n and Fin 2 for the residue, with integer remainder for the signed rank.",
+      "hypotheses": "Starting the progression at zero and using integer parity impose only the index and rank conventions stated in the frozen manuscript.",
+      "nonvacuity": "Both rank residues are actual choices. At weight 30, tuples (29,1,1,1), (28,2,1,1) and (3,1,2,24) supply odd and even examples for the two ranks.",
+      "quantifiers": "The target binds every natural progression index n and every member r of Fin 2. This includes n=0 and both values of r.",
+      "scope_and_credit": "The two residue values encode the words odd and even in the numbered conjecture. Each clause is asserted for the whole progression.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first weights include fourteen for the modulus-sixteen progression. Both residue choices apply at each first weight.",
+      "clause": "proposed-rank-divisibility",
+      "conclusion": "Each conjunct says four divides the natural cardinality of its proposed-rank parity class.",
+      "definitions": "Each argument 16*n+14, 36*n+30, 72*n+42, 196*n+70 or 252*n+114 is the weight A*n+B for the proposed rank.",
+      "dependencies": "The five natural-number divisibility assertions use the filtered count with the proposed integer rank function.",
+      "hypotheses": "Every partition counted has exactly two distinct positive part sizes with positive multiplicities and belongs to the selected parity class.",
+      "nonvacuity": "For all five weights and every n the tuples (N-1,1,1,1) and (3,1,2,N-6) give an odd and an even proposed rank, respectively.",
+      "quantifiers": "For every n in the naturals and each of the two parity residues, the conjunction includes all five listed pairs.",
+      "scope_and_credit": "The first part of Conjecture 1 on page 8 specifies precisely these five progressions and both proposed-rank parities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The Dyson conclusions start at weights 30, 42, 70 and 114 and include their even and odd classes.",
+      "clause": "dyson-rank-divisibility",
+      "conclusion": "Each of the four conjuncts asserts that four divides the corresponding Dyson-rank parity count.",
+      "definitions": "The count uses the largest part size minus total multiplicity with weights 36*n+30, 72*n+42, 196*n+70 and 252*n+114.",
+      "dependencies": "This block reuses the same cardinality and integer parity test with the Dyson rank function.",
+      "hypotheses": "The same positive ordered two-size frequency conditions and parity filter apply, with the source exception for the 16*n+14 progression.",
+      "nonvacuity": "For each of the four progressions, (N-1,1,1,1) has odd Dyson rank and (N-2,2,1,1) has even Dyson rank.",
+      "quantifiers": "For every n in the naturals and both parity residues, the second conjunction uses the four Dyson progressions named by the source.",
+      "scope_and_credit": "The last sentence of Conjecture 1 supplies all four Dyson obligations and the stated exception. The subsequent residue-zero remark is a separate scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6f69e44d59154d57eb7900a2e5c519b4b5225ead6a25895cb462eba9f06ba456",
+  "repository": "lean4human/L4H-20261210-024709-8186-DeWittKeithRankParityConjectureOne",
+  "reviewer_operation": "site-review-fyGOHjzbFZo7yUYNymXY4O0KfDSBdaQUxXGihqJI3uk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 2 supplies the unique frequency representation and Section 5 supplies both rank formulas, each of the five proposed-rank progressions, and the four Dyson-rank progressions. The frozen manuscript and Lean target preserve both parity classes for every nonnegative index. The remainder-zero observation and the generalization following the numbered conjecture have separate source locations.",
+  "source_digest": "41b8eb444b95903ba6dc04229274e64af59fdd98ea4dd692b7e69cb7c47f5252",
+  "target_id": "proposition"
+}
